@@ -1,155 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ed79a9">
 <title>StudyBloom</title>
 <style>
-:root{--pink:#ed79a9;--dark:#bd477e;--light:#fff0f6;--bg:#fff8fb;--text:#493342;--muted:#957d8b;--white:#fff;--border:#f4dce7;--green:#64b88c}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.auth-screen{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;background:linear-gradient(135deg,#ffe5f0,#fff8fb)}
-.auth-card{width:100%;max-width:420px;background:#fff;padding:30px;border-radius:22px;box-shadow:0 10px 35px #d68aaa30}
-.logo{color:var(--dark);font-size:30px;font-weight:800;text-align:center;margin-bottom:8px}
-.subtitle{color:var(--muted);text-align:center;margin-bottom:25px}
-.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-.field input{width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;outline:none}
-.field input:focus{border-color:var(--pink)}
-.primary{border:0;background:var(--pink);color:white;padding:13px 18px;border-radius:11px;font-weight:bold}
-.primary:hover{background:var(--dark)}.primary:disabled{opacity:.6;cursor:wait}.full{width:100%}
-.switch{text-align:center;margin-top:18px;font-size:14px;color:var(--muted)}
-.switch button{border:0;background:none;color:var(--dark);font-weight:bold}
-.message{padding:11px;border-radius:9px;background:var(--light);color:var(--dark);font-size:13px;margin:12px 0;display:none;overflow-wrap:anywhere}
-.message.show{display:block}.message.error{background:#fff0f0;color:#a33}.message.success{background:#effaf3;color:#28784b}
-.app{min-height:100vh;display:flex}.sidebar{width:235px;background:#fff;border-right:1px solid var(--border);padding:24px 15px;flex-shrink:0}
-.brand{font-size:24px;font-weight:800;color:var(--dark);padding:5px 10px 25px}
-.nav-title{font-size:11px;color:var(--muted);font-weight:bold;padding:12px 10px;letter-spacing:1px}
-.nav-btn{display:block;width:100%;border:0;background:transparent;text-align:left;padding:13px;margin:4px 0;border-radius:11px;color:var(--text);font-weight:600}
-.nav-btn:hover,.nav-btn.active{background:var(--light);color:var(--dark)}
-.logout{width:100%;margin-top:20px;border:1px solid var(--border);background:#fff;color:var(--dark);padding:12px;border-radius:10px}
-.main{flex:1;min-width:0;padding:30px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
-.topbar h1{margin:0;font-size:26px}.user-label{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
-.page{display:none}.page.active{display:block}
-.welcome{background:linear-gradient(120deg,#f5a6c6,#e878a8);color:#fff;border-radius:20px;padding:27px;margin-bottom:20px}
-.welcome h2{margin:0 0 8px}.welcome p{margin:0;opacity:.9}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.card{background:#fff;border:1px solid var(--border);border-radius:17px;padding:20px;margin-bottom:16px;min-width:0}
-.card h3{margin:0 0 13px}.stat{font-size:30px;color:var(--dark);font-weight:800;margin:10px 0 5px}
-.muted{color:var(--muted);font-size:13px}.section-title{margin:0 0 18px}
-.energy-options{display:flex;flex-wrap:wrap;gap:10px}
-.energy-btn{background:var(--light);color:var(--dark);border:1px solid var(--border);border-radius:12px;padding:13px;flex:1;min-width:90px}
-.energy-btn.selected{background:var(--pink);color:#fff}
-.task-form{display:flex;gap:9px;margin-bottom:18px}.task-form input{flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px}
-.task-item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border)}
-.task-item span{flex:1;overflow-wrap:anywhere}.task-item.done span{text-decoration:line-through;color:var(--muted)}
-.delete-btn{border:0;color:var(--dark);background:var(--light);border-radius:8px;padding:8px 10px}
-.timer{text-align:center;padding:25px 10px}.timer-display{font-size:65px;font-weight:800;color:var(--dark);margin:20px 0}
-.timer-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.secondary{border:1px solid var(--border);background:var(--light);color:var(--dark);border-radius:10px;padding:12px 17px}
-.progress-row{margin:17px 0}.progress-track{height:12px;background:#f8e5ed;border-radius:20px;overflow:hidden;margin-top:8px}
-.progress-fill{height:100%;background:var(--pink);border-radius:20px;width:0%}
-.admin-user{border:1px solid var(--border);padding:15px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}
-.admin-user h3{margin:0 0 7px}.empty{color:var(--muted);padding:15px 0;text-align:center}
-@media(max-width:750px){.app{display:block}.sidebar{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--border)}
-.brand{padding:5px 8px 12px}.nav-title{display:none}.nav-btn{display:inline-block;width:auto;padding:10px;font-size:12px;margin:2px}
-.logout{width:auto;margin:5px;padding:10px}.main{padding:18px}.grid{grid-template-columns:1fr 1fr}.topbar h1{font-size:21px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.timer-display{font-size:53px}.task-form{flex-wrap:wrap}.task-form input{flex-basis:100%}}
+:root{--pink:#ed79a9;--dark:#bd477e;--light:#fff0f6;--bg:#fff8fb;--ink:#493342;--muted:#957d8b;--line:#f2dce6;--white:#fff;--green:#28784b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#ffe5f0,#fff8fb)}
+.auth-card{width:min(100%,430px);padding:30px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 35px #bd477e18}
+.logo{text-align:center;color:var(--dark);font-size:30px;font-weight:800}.subtitle{text-align:center;color:var(--muted);margin:8px 0 24px}
+.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.task-form input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;outline:none;background:#fff;color:var(--ink)}input:focus{border-color:var(--pink)!important;box-shadow:0 0 0 3px #ed79a922}
+.primary,.secondary,.logout,.nav-btn,.switch button,.text-btn{border:0;border-radius:10px;padding:12px 16px}.primary{background:var(--pink);color:#fff;font-weight:700}.primary:hover{background:var(--dark)}.primary:disabled{opacity:.6;cursor:wait}.full{width:100%}.secondary{background:var(--light);color:var(--dark);border:1px solid var(--line)}.text-btn,.switch button{background:none;color:var(--dark);font-weight:700;padding:7px}
+.switch{text-align:center;margin-top:17px;color:var(--muted);font-size:14px}.message{display:none;padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.45;margin:12px 0;overflow-wrap:anywhere}.message.show{display:block}.message.error{background:#fff0f0;color:#9b3030}.message.success{background:#effaf3;color:var(--green)}
+.app{min-height:100vh;display:flex}.sidebar{width:235px;flex:none;background:#fff;border-right:1px solid var(--line);padding:22px 14px}.brand{font-size:24px;font-weight:800;color:var(--dark);padding:5px 9px 22px}.nav-title{font-size:11px;color:var(--muted);font-weight:bold;letter-spacing:1px;padding:10px}.nav-btn{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);font-weight:600;margin:3px 0}.nav-btn:hover,.nav-btn.active{background:var(--light);color:var(--dark)}.logout{width:100%;margin-top:18px;background:#fff;border:1px solid var(--line);color:var(--dark)}
+.main{flex:1;min-width:0;padding:28px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.topbar h1{margin:0;font-size:26px}.user-label{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.page{display:none}.page.active{display:block}
+.welcome{padding:25px;border-radius:18px;background:linear-gradient(120deg,#f5a6c6,#e878a8);color:white;margin-bottom:17px}.welcome h2{margin:0 0 7px}.welcome p{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:15px;min-width:0}.card h3{margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.stat{font-size:29px;font-weight:800;color:var(--dark);margin-top:8px}.section-title{margin:0 0 16px}
+.energy-options{display:flex;gap:10px;flex-wrap:wrap}.energy-btn{flex:1;min-width:85px;padding:14px 8px;background:var(--light);border:1px solid var(--line);border-radius:12px;color:var(--dark)}.energy-btn.selected{background:var(--pink);color:#fff}
+.task-form{display:flex;gap:9px;margin-bottom:15px}.task-form input{flex:1;min-width:0}.task-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.task-item span{flex:1;overflow-wrap:anywhere}.task-item.done span{text-decoration:line-through;color:var(--muted)}.task-item input{width:18px;height:18px;accent-color:var(--pink)}.delete-btn{background:var(--light);border:0;border-radius:8px;color:var(--dark);padding:8px 10px}.empty{text-align:center;color:var(--muted);padding:16px}
+.timer{text-align:center;padding:25px 10px}.timer-display{font-size:64px;font-weight:800;color:var(--dark);margin:20px 0}.timer-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.progress-row{margin:15px 0}.progress-track{height:11px;background:#f8e5ed;border-radius:20px;overflow:hidden;margin-top:7px}.progress-fill{height:100%;background:var(--pink);border-radius:20px}.admin-user{border:1px solid var(--line);padding:13px;border-radius:11px;margin:10px 0;overflow-wrap:anywhere}
+@media(max-width:760px){.app{display:block}.sidebar{width:100%;padding:10px;border:0;border-bottom:1px solid var(--line)}.brand{padding:5px 8px 10px}.nav-title{display:none}.nav-btn{display:inline-block;width:auto;padding:10px 11px;font-size:12px;margin:2px}.logout{width:auto;margin:3px;padding:10px}.main{padding:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar h1{font-size:21px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.timer-display{font-size:54px}.task-form{flex-wrap:wrap}.task-form input{flex-basis:100%}}
 </style>
 </head>
 <body>
 <section id="authScreen" class="auth-screen">
-  <div class="auth-card">
-    <div class="logo">🌸 StudyBloom</div>
-    <p class="subtitle">Grow your focus, one day at a time.</p>
-    <div id="authMessage" class="message" role="alert"></div>
-    <form id="loginForm">
-      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" required autocomplete="email"></div>
-      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
-      <button class="primary full" id="loginSubmit" type="submit">Log In</button>
-    </form>
-    <form id="registerForm" class="hidden">
-      <div class="field"><label for="registerName">Your name</label><input id="registerName" type="text" maxlength="60" required autocomplete="name"></div>
-      <div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" required autocomplete="email"></div>
-      <div class="field"><label for="registerPassword">Password (at least 6 characters)</label><input id="registerPassword" type="password" minlength="6" required autocomplete="new-password"></div>
-      <button class="primary full" id="registerSubmit" type="submit">Create Account</button>
-    </form>
-    <div class="switch"><span id="switchText">Don't have an account?</span> <button id="switchAuth" type="button">Register</button></div>
-  </div>
+ <div class="auth-card">
+  <div class="logo">🌸 StudyBloom</div><p class="subtitle">Grow your focus, one day at a time.</p>
+  <div id="authMessage" class="message" role="alert"></div>
+  <form id="loginForm">
+   <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+   <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+   <button class="primary full" id="loginSubmit" type="submit">Log In</button>
+   <p style="text-align:center;margin:12px 0 0"><button class="text-btn" id="forgotPassword" type="button">Forgot password?</button></p>
+  </form>
+  <form id="registerForm" class="hidden">
+   <div class="field"><label for="registerName">Your name</label><input id="registerName" maxlength="60" autocomplete="name" required></div>
+   <div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" autocomplete="email" required></div>
+   <div class="field"><label for="registerPassword">Password (at least 6 characters)</label><input id="registerPassword" type="password" minlength="6" autocomplete="new-password" required></div>
+   <button class="primary full" id="registerSubmit" type="submit">Create Account</button>
+  </form>
+  <div class="switch"><span id="switchText">Don't have an account?</span> <button id="switchAuth" type="button">Register</button></div>
+ </div>
 </section>
-
 <div id="app" class="app hidden">
-  <aside class="sidebar">
-    <div class="brand">🌸 StudyBloom</div><div class="nav-title">MENU</div>
-    <button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
-    <button class="nav-btn" data-page="energy">💗 Energy Tracker</button>
-    <button class="nav-btn" data-page="timer">⏱ Study Timer</button>
-    <button class="nav-btn" data-page="tasks">📝 My Tasks</button>
-    <button class="nav-btn" data-page="progress">📊 Progress</button>
-    <button class="nav-btn hidden" id="adminNav" data-page="admin">👑 Admin</button>
-    <button class="logout" id="logoutBtn">Log Out</button>
-  </aside>
-  <main class="main">
-    <div class="topbar"><h1 id="pageTitle">Dashboard</h1><div class="user-label" id="userLabel"></div></div>
-    <section id="dashboard" class="page active">
-      <div class="welcome"><h2 id="welcomeName">Welcome to StudyBloom! 🌷</h2><p>Small steps today, big achievements tomorrow.</p></div>
-      <div class="grid">
-        <div class="card"><div class="muted">Total study time</div><div class="stat" id="dashStudy">0 min</div></div>
-        <div class="card"><div class="muted">Tasks completed</div><div class="stat" id="dashTasks">0</div></div>
-        <div class="card"><div class="muted">Tasks remaining</div><div class="stat" id="dashRemaining">0</div></div>
-      </div>
-      <div class="card"><h3>Today's energy 💗</h3><p id="dashEnergy" class="muted">You haven't checked in today.</p><button class="primary" data-goto="energy">Check my energy</button></div>
-      <div class="card"><h3>Today's focus</h3><p id="dashToday" class="muted">Keep going. Every minute counts!</p></div>
-    </section>
-    <section id="energy" class="page">
-      <h2 class="section-title">How is your energy today? 💗</h2>
-      <div class="card"><p class="muted">Choose the option that best describes how you feel.</p>
-        <div class="energy-options">
-          <button class="energy-btn" data-energy="Low">🌧️<br>Low</button><button class="energy-btn" data-energy="Okay">🌤️<br>Okay</button>
-          <button class="energy-btn" data-energy="Good">🌸<br>Good</button><button class="energy-btn" data-energy="High">✨<br>High</button>
-        </div><p id="energyMessage" class="muted" aria-live="polite"></p>
-      </div>
-      <div class="card"><h3>Today's check-in</h3><div id="energyToday" class="muted">No check-in yet.</div></div>
-    </section>
-    <section id="timer" class="page">
-      <div class="card timer"><h2>Focus Time 🌷</h2><p class="muted">Work at your own pace. Take breaks when you need them.</p>
-        <div class="timer-display" id="timerDisplay">25:00</div>
-        <div class="timer-controls"><button class="primary" id="startTimer">Start</button><button class="secondary" id="pauseTimer">Pause</button><button class="secondary" id="resetTimer">Reset</button></div>
-        <p class="muted" id="timerStatus">Ready when you are!</p>
-      </div>
-      <div class="card"><h3>Study tip</h3><p class="muted">Choose one task to focus on. You don't have to finish everything at once.</p></div>
-    </section>
-    <section id="tasks" class="page">
-      <h2 class="section-title">My Tasks 📝</h2><div class="card">
-        <form id="taskForm" class="task-form"><input id="taskInput" type="text" maxlength="150" placeholder="What do you need to do?" required><button class="primary" type="submit">Add Task</button></form>
-        <div id="taskList"></div>
-      </div>
-    </section>
-    <section id="progress" class="page">
-      <h2 class="section-title">Your Progress 🌸</h2>
-      <div class="grid">
-        <div class="card"><div class="muted">Total study minutes</div><div class="stat" id="progressStudy">0</div></div>
-        <div class="card"><div class="muted">Completed tasks</div><div class="stat" id="progressTasks">0</div></div>
-        <div class="card"><div class="muted">Today's study</div><div class="stat" id="progressToday">0</div></div>
-      </div>
-      <div class="card"><h3>Study activity this week</h3><div id="weeklyProgress"></div></div>
-    </section>
-    <section id="admin" class="page">
-      <h2 class="section-title">Admin Dashboard 👑</h2><div class="card">
-        <h3>Registered StudyBloom users</h3><p class="muted">This page shows profile information and activity, not passwords.</p>
-        <button class="primary" id="refreshAdmin">Refresh Users</button><div id="adminUsers"></div>
-      </div>
-    </section>
-  </main>
+ <aside class="sidebar">
+  <div class="brand">🌸 StudyBloom</div><div class="nav-title">MENU</div>
+  <button class="nav-btn active" type="button" data-page="dashboard">🏠 Dashboard</button>
+  <button class="nav-btn" type="button" data-page="energy">💗 Energy Tracker</button>
+  <button class="nav-btn" type="button" data-page="timer">⏱ Study Timer</button>
+  <button class="nav-btn" type="button" data-page="tasks">📝 My Tasks</button>
+  <button class="nav-btn" type="button" data-page="progress">📊 Progress</button>
+  <button class="nav-btn hidden" id="adminNav" type="button" data-page="admin">👑 Admin</button>
+  <button class="logout" id="logoutBtn" type="button">Log Out</button>
+ </aside>
+ <main class="main">
+  <div class="topbar"><h1 id="pageTitle">Dashboard</h1><div id="userLabel" class="user-label"></div></div>
+  <div id="appMessage" class="message" role="status" aria-live="polite"></div>
+  <section id="dashboard" class="page active">
+   <div class="welcome"><h2 id="welcomeName">Welcome to StudyBloom! 🌷</h2><p>Small steps today, big achievements tomorrow.</p></div>
+   <div class="grid">
+    <div class="card"><div class="muted">Total study time</div><div class="stat" id="dashStudy">0 min</div></div>
+    <div class="card"><div class="muted">Tasks completed</div><div class="stat" id="dashTasks">0</div></div>
+    <div class="card"><div class="muted">Tasks remaining</div><div class="stat" id="dashRemaining">0</div></div>
+   </div>
+   <div class="card"><h3>Today's energy 💗</h3><p id="dashEnergy" class="muted">You haven't checked in today.</p><button class="primary" type="button" data-goto="energy">Check my energy</button></div>
+   <div class="card"><h3>Today's focus</h3><p id="dashToday" class="muted">Keep going. Every minute counts!</p></div>
+  </section>
+  <section id="energy" class="page">
+   <h2 class="section-title">How is your energy today? 💗</h2>
+   <div class="card"><p class="muted">Choose the option that best describes how you feel.</p>
+    <div class="energy-options"><button class="energy-btn" type="button" data-energy="Low">🌧️<br>Low</button><button class="energy-btn" type="button" data-energy="Okay">🌤️<br>Okay</button><button class="energy-btn" type="button" data-energy="Good">🌸<br>Good</button><button class="energy-btn" type="button" data-energy="High">✨<br>High</button></div>
+    <p id="energyMessage" class="muted" aria-live="polite"></p>
+   </div>
+   <div class="card"><h3>Today's check-in</h3><div id="energyToday" class="muted">No check-in yet.</div></div>
+  </section>
+  <section id="timer" class="page">
+   <div class="card timer"><h2>Focus Time 🌷</h2><p class="muted">Work at your own pace. Take breaks when you need them.</p>
+    <div id="timerDisplay" class="timer-display">25:00</div>
+    <div class="timer-controls"><button class="primary" id="startTimer" type="button">Start</button><button class="secondary" id="pauseTimer" type="button">Pause</button><button class="secondary" id="resetTimer" type="button">Reset</button></div>
+    <p id="timerStatus" class="muted">Ready when you are!</p>
+   </div>
+  </section>
+  <section id="tasks" class="page">
+   <h2 class="section-title">My Tasks 📝</h2><div class="card">
+    <form id="taskForm" class="task-form"><input id="taskInput" maxlength="150" placeholder="What do you need to do?" required><button class="primary" type="submit">Add Task</button></form><div id="taskList"></div>
+   </div>
+  </section>
+  <section id="progress" class="page">
+   <h2 class="section-title">Your Progress 🌸</h2>
+   <div class="grid"><div class="card"><div class="muted">Total study minutes</div><div class="stat" id="progressStudy">0</div></div><div class="card"><div class="muted">Completed tasks</div><div class="stat" id="progressTasks">0</div></div><div class="card"><div class="muted">Today's study</div><div class="stat" id="progressToday">0</div></div></div>
+   <div class="card"><h3>Study activity this week</h3><div id="weeklyProgress"></div></div>
+  </section>
+  <section id="admin" class="page">
+   <h2 class="section-title">Admin Dashboard 👑</h2><div class="card"><h3>Registered StudyBloom users</h3><p class="muted">Shows profile and activity information, never passwords.</p><button class="primary" id="refreshAdmin" type="button">Refresh Users</button><div id="adminUsers"></div></div>
+  </section>
+ </main>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-// Firebase web app configuration
-const firebaseConfig = {
+<!-- Firebase's compat SDK works in a plain single HTML file without a build step. -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+(() => {
+ const $ = id => document.getElementById(id);
+ const firebaseConfig = {
   apiKey: "AIzaSyB2qi145SZwYWR2eLJ_qlvVn2KEWQyCZAU",
   authDomain: "studybloom-f1d9e.firebaseapp.com",
   projectId: "studybloom-f1d9e",
@@ -157,173 +115,107 @@ const firebaseConfig = {
   messagingSenderId: "58241758931",
   appId: "1:58241758931:web:4f86ccd0ed419d8eac4626",
   measurementId: "G-4HBS3RZ769"
-};
-
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
-const $ = id => document.getElementById(id);
-
-let currentUser = null;
-let userData = {name:"",email:"",tasks:[],energy:{},study:{totalMinutes:0,daily:{}}};
-let isAdmin = false;
-let timerSeconds = 25 * 60;
-let timerInterval = null;
-let timerRunning = false;
-let saving = false;
-
-function todayKey(){
-  const d=new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-function showMessage(message, kind="error"){
-  const el=$("authMessage");
-  el.textContent=message;
-  el.className="message show "+kind;
-}
-function clearMessage(){ $("authMessage").className="message"; $("authMessage").textContent=""; }
-function friendlyError(error){
-  const code=error?.code||"";
-  const messages={
-    "auth/email-already-in-use":"This email already has an account. Please log in.",
-    "auth/invalid-email":"Please enter a valid email address.",
-    "auth/weak-password":"Your password must have at least 6 characters.",
-    "auth/invalid-credential":"Incorrect email or password.",
-    "auth/user-not-found":"No account was found with that email.",
-    "auth/wrong-password":"Incorrect password.",
-    "auth/network-request-failed":"Network problem. Check your internet connection.",
-    "auth/too-many-requests":"Too many attempts. Please wait a little and try again.",
-    "auth/operation-not-allowed":"Email/password sign-in is not enabled in Firebase Authentication.",
-    "auth/unauthorized-domain":"This website domain is not authorized in Firebase Authentication settings.",
-    "permission-denied":"Firebase blocked this action. Check your Firestore security rules."
+ };
+ let auth=null, db=null, currentUser=null, isAdmin=false;
+ let userData={name:"",email:"",tasks:[],energy:{},study:{totalMinutes:0,daily:{}}};
+ let timerSeconds=1500,timerInterval=null,timerRunning=false,saveQueue=Promise.resolve();
+ const dateKey=(date=new Date())=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+ function message(id,text,type="error"){const el=$(id);el.textContent=text;el.className="message show "+type;}
+ function clearMessage(id){const el=$(id);el.textContent="";el.className="message";}
+ function friendly(error){
+  const code=error&&error.code||"";
+  const map={
+   "auth/email-already-in-use":"That email already has an account. Please log in.",
+   "auth/invalid-email":"Please enter a valid email address.",
+   "auth/weak-password":"Use a password with at least 6 characters.",
+   "auth/invalid-credential":"The email or password is incorrect.",
+   "auth/user-not-found":"No account was found with that email.",
+   "auth/wrong-password":"The password is incorrect.",
+   "auth/operation-not-allowed":"Enable Email/Password in Firebase Authentication → Sign-in method.",
+   "auth/unauthorized-domain":"Add your exact GitHub Pages domain in Firebase Authentication → Settings → Authorized domains.",
+   "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"The Firebase API key in this file is invalid. Copy the Web API key from your Firebase project settings.",
+   "permission-denied":"Firestore denied access. Check your Firestore rules.",
+   "unavailable":"Firebase is unavailable. Check your internet connection."
   };
-  return messages[code]||error?.message||"Something went wrong. Please try again.";
-}
-function normalizeData(data={}){
-  const study=data.study&&typeof data.study==="object"?data.study:{};
-  return {
-    name:typeof data.name==="string"?data.name:"",
-    email:currentUser?.email||data.email||"",
-    tasks:Array.isArray(data.tasks)?data.tasks:[],
-    energy:data.energy&&typeof data.energy==="object"?data.energy:{},
-    study:{totalMinutes:Number(study.totalMinutes)||0,daily:study.daily&&typeof study.daily==="object"?study.daily:{}}
-  };
-}
-async function saveData(){
-  if(!currentUser||saving)return;
-  saving=true;
-  try{
-    await setDoc(doc(db,"users",currentUser.uid),{
-      name:userData.name,email:currentUser.email||userData.email,tasks:userData.tasks,
-      energy:userData.energy,study:userData.study,updatedAt:serverTimestamp()
-    },{merge:true});
-    renderAll();
-  }catch(error){alert("Could not save your data: "+friendlyError(error));}
-  finally{saving=false;}
-}
-function showPage(page){
-  if(page==="admin"&&!isAdmin)return;
+  return map[code]||error&&error.message||"Something went wrong. Please try again.";
+ }
+ function showAppError(text){message("appMessage",text);}
+ function normalize(data){
+  const s=data&&data.study&&typeof data.study==="object"?data.study:{};
+  return {name:typeof data.name==="string"?data.name:"",email:currentUser&&currentUser.email||data.email||"",tasks:Array.isArray(data.tasks)?data.tasks:[],energy:data.energy&&typeof data.energy==="object"?data.energy:{},study:{totalMinutes:Number(s.totalMinutes)||0,daily:s.daily&&typeof s.daily==="object"?s.daily:{}}};
+ }
+ function showPage(page){
+  if(!$(page)||page==="admin"&&!isAdmin)return;
   document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===page));
   document.querySelectorAll(".nav-btn").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
   const titles={dashboard:"Dashboard",energy:"Energy Tracker",timer:"Study Timer",tasks:"My Tasks",progress:"Progress",admin:"Admin Dashboard"};
   $("pageTitle").textContent=titles[page]||"StudyBloom";
   if(page==="admin")loadAdminUsers();
-}
-document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
-document.querySelectorAll("[data-goto]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.goto)));
-
-$("switchAuth").addEventListener("click",()=>{
-  const registering=!$("registerForm").classList.contains("hidden");
-  $("loginForm").classList.toggle("hidden",!registering);
-  $("registerForm").classList.toggle("hidden",registering);
-  $("switchText").textContent=registering?"Don't have an account?":"Already have an account?";
-  $("switchAuth").textContent=registering?"Register":"Log In";
-  clearMessage();
-});
-
-// Register a new Firebase Authentication account and create its private profile.
-$("registerForm").addEventListener("submit",async event=>{
-  event.preventDefault();clearMessage();
-  const name=$("registerName").value.trim();
-  const email=$("registerEmail").value.trim();
-  const password=$("registerPassword").value;
-  if(!name){showMessage("Please enter your name.");return;}
-  const button=$("registerSubmit");button.disabled=true;button.textContent="Creating account...";
-  try{
-    const result=await createUserWithEmailAndPassword(auth,email,password);
-    await updateProfile(result.user,{displayName:name});
-    await setDoc(doc(db,"users",result.user.uid),{
-      name,email:result.user.email,tasks:[],energy:{},study:{totalMinutes:0,daily:{}},createdAt:serverTimestamp()
-    });
-    $("registerForm").reset();
-    showMessage("Your account was created. Loading StudyBloom...","success");
-  }catch(error){
-    showMessage(friendlyError(error));
-    // If authentication succeeded but profile creation failed, auth-state handling
-    // will retry creating a basic profile when the user session loads.
-  }finally{button.disabled=false;button.textContent="Create Account";}
-});
-
-$("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();clearMessage();
-  const button=$("loginSubmit");button.disabled=true;button.textContent="Logging in...";
-  try{
-    await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
-    $("loginForm").reset();
-  }catch(error){showMessage(friendlyError(error));}
-  finally{button.disabled=false;button.textContent="Log In";}
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
-  stopTimer();
-  try{await signOut(auth);}catch(error){alert(friendlyError(error));}
-});
-
-onAuthStateChanged(auth,async user=>{
-  currentUser=user;
-  if(!user){
-    stopTimer();isAdmin=false;
-    $("app").classList.add("hidden");$("authScreen").classList.remove("hidden");
-    $("adminNav").classList.add("hidden");return;
+ }
+ function renderTasks(){
+  const list=$("taskList");list.replaceChildren();
+  if(!userData.tasks.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No tasks yet. Add your first task above!";list.append(empty);return;}
+  userData.tasks.forEach(task=>{
+   const row=document.createElement("div");row.className="task-item"+(task.done?" done":"");
+   const check=document.createElement("input");check.type="checkbox";check.checked=!!task.done;check.dataset.taskId=task.id;check.setAttribute("aria-label","Mark task complete");
+   const label=document.createElement("span");label.textContent=task.text;
+   const del=document.createElement("button");del.type="button";del.className="delete-btn";del.dataset.deleteId=task.id;del.textContent="Delete";
+   row.append(check,label,del);list.append(row);
+  });
+ }
+ function renderWeekly(){
+  const box=$("weeklyProgress");box.replaceChildren();
+  for(let offset=6;offset>=0;offset--){
+   const d=new Date();d.setDate(d.getDate()-offset);const mins=Number(userData.study.daily[dateKey(d)])||0;
+   const row=document.createElement("div");row.className="progress-row";
+   const label=document.createElement("div");label.className="muted";label.textContent=`${d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})} — ${mins} min`;
+   const track=document.createElement("div");track.className="progress-track";const fill=document.createElement("div");fill.className="progress-fill";fill.style.width=Math.min(100,mins/120*100)+"%";track.append(fill);row.append(label,track);box.append(row);
   }
+ }
+ function render(){
+  const tasks=userData.tasks,done=tasks.filter(t=>t.done).length,total=Number(userData.study.totalMinutes)||0,today=Number(userData.study.daily[dateKey()])||0,energy=userData.energy[dateKey()];
+  $("dashStudy").textContent=total+" min";$("dashTasks").textContent=done;$("dashRemaining").textContent=tasks.length-done;
+  $("progressStudy").textContent=total;$("progressTasks").textContent=done;$("progressToday").textContent=today;
+  $("dashEnergy").textContent=energy?"Your energy today: "+energy+".":"You haven't checked in today.";
+  $("energyToday").textContent=energy?"Today's energy: "+energy:"No check-in yet.";
+  $("dashToday").textContent=today?`You've studied ${today} minute(s) today. Keep it up!`:"Keep going. Every minute counts!";
+  $("energyMessage").textContent=energy?`Your energy is marked as ${energy}.`:"";
+  document.querySelectorAll("[data-energy]").forEach(b=>b.classList.toggle("selected",b.dataset.energy===energy));
+  renderTasks();renderWeekly();
+ }
+ async function saveData(){
+  if(!currentUser||!db)return;
+  const uid=currentUser.uid;
+  const snapshot={name:userData.name,email:currentUser.email||userData.email,tasks:userData.tasks.map(t=>({...t})),energy:{...userData.energy},study:{totalMinutes:Number(userData.study.totalMinutes)||0,daily:{...userData.study.daily}},updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  saveQueue=saveQueue.catch(()=>{}).then(()=>db.collection("users").doc(uid).set(snapshot,{merge:true}));
+  try{await saveQueue;clearMessage("appMessage");render();}
+  catch(error){showAppError("Could not save your changes: "+friendly(error));}
+ }
+ function switchAuth(){
+  const registering=$("registerForm").classList.contains("hidden");
+  $("loginForm").classList.toggle("hidden",registering);$("registerForm").classList.toggle("hidden",!registering);
+  $("switchText").textContent=registering?"Already have an account?":"Don't have an account?";
+  $("switchAuth").textContent=registering?"Log In":"Register";clearMessage("authMessage");
+ }
+ function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}timerRunning=false;}
+ function updateTimer(){const m=Math.floor(timerSeconds/60),s=timerSeconds%60;$("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
+ async function loadAdminUsers(){
+  if(!isAdmin||!db)return;const target=$("adminUsers");target.textContent="Loading users...";
   try{
-    const userRef=doc(db,"users",user.uid);
-    const profile=await getDoc(userRef);
-    if(!profile.exists()){
-      userData=normalizeData({name:user.displayName||"",email:user.email||""});
-      await setDoc(userRef,{name:userData.name,email:userData.email,tasks:[],energy:{},study:{totalMinutes:0,daily:{}},createdAt:serverTimestamp()});
-    }else{userData=normalizeData(profile.data());}
-    const adminDoc=await getDoc(doc(db,"admins",user.uid));
-    isAdmin=adminDoc.exists();
-    $("adminNav").classList.toggle("hidden",!isAdmin);
-    $("authScreen").classList.add("hidden");$("app").classList.remove("hidden");
-    $("userLabel").textContent=user.email||"";
-    $("welcomeName").textContent=`Welcome, ${userData.name||"Student"}! 🌷`;
-    renderAll();showPage("dashboard");
-  }catch(error){
-    $("authScreen").classList.remove("hidden");$("app").classList.add("hidden");
-    showMessage("Could not load your account data: "+friendlyError(error));
-  }
-});
-
-// Energy check-in
-document.querySelectorAll("[data-energy]").forEach(btn=>btn.addEventListener("click",async()=>{
-  const value=btn.dataset.energy;userData.energy[todayKey()]=value;
-  document.querySelectorAll("[data-energy]").forEach(b=>b.classList.toggle("selected",b===btn));
-  $("energyMessage").textContent=`Your energy is marked as ${value}. Take care of yourself today!`;
-  await saveData();
-}));
-
-// Tasks: add, complete/undo, and delete.
-$("taskForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const text=$("taskInput").value.trim();if(!text)return;
-  userData.tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),text,done:false,createdAt:Date.now()});
-  $("taskInput").value="";await saveData();
-});
-$("taskList").addEventListener("change",async event=>{
-  if(!event.target.matches('input[type="checkbox"][data-task-id]'))return;
-  const task=userData.tasks.find(t=>t.id===event.target.dataset.taskId);
-  if(task){task.done=event.target.checked;await saveData();}
-});
-$
+   const snap=await db.collection("users").get();target.replaceChildren();
+   if(snap.empty){target.textContent="No registered users yet.";return;}
+   snap.forEach(doc=>{
+    const d=doc.data(),box=document.createElement("div");box.className="admin-user";
+    const h=document.createElement("h3");h.textContent=d.name||"Student";
+    const e=document.createElement("div");e.className="muted";e.textContent=d.email||"No email";
+    const s=document.createElement("div");s.className="muted";s.textContent=`Completed tasks: ${(Array.isArray(d.tasks)?d.tasks:[]).filter(t=>t.done).length} · Study minutes: ${Number(d.study&&d.study.totalMinutes)||0}`;
+    box.append(h,e,s);target.append(box);
+   });
+  }catch(error){target.textContent="Could not load users: "+friendly(error);}
+ }
+ $("switchAuth").addEventListener("click",switchAuth);
+ document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+ document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+ $("registerForm").addEventListener("submit",async e=>{
+  e.preventDefault();clearMessage("authMessage");
+  if(!auth||!db){message("authMessage","Firebase did not load. Check your internet connection and r
